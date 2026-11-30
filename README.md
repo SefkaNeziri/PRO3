@@ -44,9 +44,7 @@ Station 3 8083 9093 pro3_station3
 
 Register an animal through Station 1:
 
-curl -X POST http://localhost:8081/api/animals \
--H "Content-Type: application/json" \
--d '{
+curl -X POST http://localhost:8081/api/animals \-H "Content-Type: application/json" \-d '{
     "registrationNumber": 401,
     "date": "2026-11-30",
     "weight": 450.5,
@@ -113,9 +111,7 @@ Step 2: Register another animal
 
 Register an animal through Station 1:
 
-curl -X POST http://localhost:8081/api/animals \
--H "Content-Type: application/json" \
--d '{
+curl -X POST http://localhost:8081/api/animals \-H "Content-Type: application/json" \-d '{
     "registrationNumber": 412,
     "date": "2026-11-30",
     "weight": 380.25,

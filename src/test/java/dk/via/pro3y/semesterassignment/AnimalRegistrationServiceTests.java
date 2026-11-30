@@ -1,6 +1,9 @@
+
 package dk.via.pro3y.semesterassignment;
 
 import dk.via.pro3y.semesterassignment.model.AnimalRegistration;
+import dk.via.pro3y.semesterassignment.peer.service.AnimalEventService;
+import dk.via.pro3y.semesterassignment.peer.PeerProperties;
 import dk.via.pro3y.semesterassignment.repository.AnimalRegistrationRepository;
 import dk.via.pro3y.semesterassignment.rest.CreateAnimalRequest;
 import dk.via.pro3y.semesterassignment.service.AnimalNotFoundException;
@@ -25,11 +28,20 @@ class AnimalRegistrationServiceTests {
     @Mock
     private AnimalRegistrationRepository repository;
 
+    @Mock
+    private AnimalEventService animalEventService;
+
     private AnimalRegistrationService service;
 
     @BeforeEach
     void setUp() {
-        service = new AnimalRegistrationService(repository);
+        PeerProperties peerProperties = new PeerProperties("station2", List.of());
+
+        service = new AnimalRegistrationService(
+                repository,
+                animalEventService,
+                peerProperties
+        );
     }
 
     @Test

@@ -1,7 +1,9 @@
+
 package dk.via.pro3y.semesterassignment;
 
 import dk.via.pro3y.semesterassignment.model.AnimalRegistration;
 import dk.via.pro3y.semesterassignment.rest.AnimalRegistrationController;
+import dk.via.pro3y.semesterassignment.rest.CreateAnimalRequest;
 import dk.via.pro3y.semesterassignment.exception.RestExceptionHandler;
 import dk.via.pro3y.semesterassignment.service.AnimalRegistrationService;
 import org.junit.jupiter.api.BeforeEach;
@@ -37,7 +39,7 @@ class AnimalRegistrationHttpTests {
         AnimalRegistration animal = new AnimalRegistration(
                 301, LocalDate.of(2026, 11, 5), new BigDecimal("520.00"), "Farm E"
         );
-        when(service.register(any())).thenReturn(animal);
+        when(service.register(any(CreateAnimalRequest.class))).thenReturn(animal);
 
         mockMvc.perform(post("/api/animals")
                         .contentType(MediaType.APPLICATION_JSON)

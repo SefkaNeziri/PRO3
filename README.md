@@ -20,8 +20,7 @@ See src/main/resources/data.sql.
 To test P2P:
 1. Start the Stations
 
-Open three separate terminals in the project directory.
-
+Open three separate terminals in the project directory (Only tested on Linux, but should work on Windows):
 1. mvn spring-boot:run -Dspring-boot.run.profiles=station1
 
 2. mvn spring-boot:run -Dspring-boot.run.profiles=station2
